@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge | Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--accent-red);
+            color: white;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            background: var(--accent-red);
+            border-color: var(--neon-red);
+        }
+
+        .correct {
+            background: #00ff00 !important;
+            color: black;
+        }
+
+        .wrong {
+            background: #ff0000 !important;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <nav style="padding: 20px;">
+        <a href="index.html" class="btn-neon">Home</a>
+    </nav>
+
+    <div class="container center-flex" style="min-height: 80vh;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px;">
+            <div id="quiz-container">
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--neon-red);">
+                    <span id="question-count">Question 1/5</span>
+                    <span id="timer">Time: 0s</span>
+                </div>
+
+                <h3 id="question-text" style="font-size: 1.5rem; margin-bottom: 30px; min-height: 60px;">Loading...</h3>
+
+                <div id="options-container">
+                    <!-- Options injected here -->
+                </div>
+
+                <button id="next-btn" class="btn-neon"
+                    style="width: 100%; margin-top: 20px; display: none;">Next</button>
+            </div>
+
+            <div id="result-container" style="display: none; text-align: center;">
+                <h2 style="margin-bottom: 20px;">Quiz Completed</h2>
+                <div style="font-size: 3rem; color: var(--neon-red); margin-bottom: 20px;" id="final-score">0</div>
+                <p>Total Time: <span id="final-time">0</span>s</p>
+                <button onclick="location.reload()" class="btn-neon" style="margin-top: 20px;">Try Again</button>
+                <a href="dashboard.html" class="btn-neon" style="margin-top: 20px;">View Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

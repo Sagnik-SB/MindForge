@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Benguiat:wght@400&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #050505;
+    --text-color: #e0e0e0;
+    --accent-red: #B80000;
+    /* Darker red */
+    --neon-red: #ff0033;
+    /* Glowing red */
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --glass-border: rgba(255, 0, 51, 0.3);
+    --font-heading: 'Benguiat', serif;
+    /* Stranger Things font style */
+    --font-body: 'Roboto Mono', monospace;
+}
+
+/* Theme: Quiz (Intense Red/Dark) */
+.theme-quiz {
+    --accent-red: #800000;
+    --neon-red: #ff0000;
+    --bg-color: #0a0000;
+    --glass-border: rgba(255, 0, 0, 0.6);
+}
+
+/* Theme: Typing (Neon Blue/Cyan - Arcade) */
+.theme-typing {
+    --accent-red: #008080;
+    /* Teal accent */
+    --neon-red: #00ffff;
+    /* Cyan neon */
+    --glass-border: rgba(0, 255, 255, 0.5);
+    --bg-color: #00050a;
+}
+
+.theme-typing #particles-js {
+    background: radial-gradient(circle at center, #001a1a 0%, #000000 100%);
+}
+
+/* Theme: Dashboard (Matrix/Cyberpunk - Neon Green/Cyan) */
+.theme-dashboard {
+    --accent-red: #008060;
+    /* Teal Green */
+    --neon-red: #00ffaa;
+    /* Cyan-ish Neon Green */
+    --glass-border: rgba(0, 255, 170, 0.5);
+    --bg-color: #000502;
+}
+
+.theme-dashboard #particles-js {
+    background: radial-gradient(circle at center, #001a10 0%, #000000 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Particles Container */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1a0000 0%, #000000 100%);
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    color: var(--neon-red);
+    text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--accent-red);
+    letter-spacing: 2px;
+}
+
+button {
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+.center-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(255, 0, 51, 0.2);
+}
+
+.btn-neon {
+    background: transparent;
+    color: var(--neon-red);
+    border: 2px solid var(--neon-red);
+    padding: 10px 20px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px var(--neon-red);
+    margin: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-neon:hover {
+    background: var(--neon-red);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-red);
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--neon-red);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--accent-red);
+    color: white;
+    font-family: var(--font-body);
+    border-radius: 4px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--neon-red);
+    box-shadow: 0 0 10px var(--accent-red);
+}
+
+/* Animations */
+@keyframes flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.5;
+    }
+}
+
+.flicker-text {
+    animation: flicker 3s infinite alternate;
+}
